@@ -2,7 +2,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./commentsModal.module.css";
 
-
 function CommentsModal({ postId, setModalIsOpened }) {
   const [isLoading, setIsLoading] = useState(false);
   const [responseMsg, setResponseMsg] = useState("");
@@ -10,112 +9,100 @@ function CommentsModal({ postId, setModalIsOpened }) {
   const [loadMore, setLoadMore] = useState(0);
   const [isEndOfComments, setIsEndOfComments] = useState(false);
 
-  const modalRef =useRef(null);
-
+  const modalRef = useRef(null);
 
   const fetchComments = async (signal, commentsLength) => {
-    let responseData;
     try {
-      console.log("Comments length : ", commentsLength);
+      console.log("Comments length:", commentsLength);
       setResponseMsg("");
       setIsLoading(true);
       const response = await fetch(
         `/api/products/comments/${postId + "---" + commentsLength}`,
-        { signal: signal },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        },
+        { signal: signal }
       );
 
-      responseData = await response.json();
+      const responseData = await response.json();
+      console.log("JSON RESPONSE:", responseData);
       if (response.status !== 200) {
+        console.error("COMMENT FETCH STATUS ERROR");
         throw new Error(responseData.message);
       }
 
-      const comments = responseData.comments;
-      console.log("PRODUCTS", comments);
-      setComments((prev) => {
-        return [...prev, ...comments];
-      });
+      const fetchedComments = responseData.comments;
+      console.log("PRODUCT COMMENTS", fetchedComments);
+      setComments((prev) => [...prev, ...fetchedComments]);
       setIsLoading(false);
 
-      if (comments.length === 0) {
+      if (fetchedComments.length === 0) {
         setIsEndOfComments(true);
       }
     } catch (error) {
-      const errorMessage = error.message;
-      setResponseMsg(errorMessage);
-
+      setResponseMsg(error.message);
       setIsLoading(false);
     }
   };
 
   const handleModal = () => {
-    modalRef.current.className="modalClosed";
-    setTimeout(()=>{
+    modalRef.current.className = "modalClosed";
+    setTimeout(() => {
       setModalIsOpened(false);
-    },1000);
+    }, 1000);
   };
 
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
 
-    fetchComments(signal, comments.length ? comments.length : 0);
+    fetchComments(signal, comments.length || 0);
 
     return () => {
       controller.abort();
     };
   }, [loadMore]);
 
+  // Format Date Function
+  const formatDate = (timestamp) => {
+    if (!timestamp) return "Unknown Time";
+    const date = new Date(timestamp);
+    return new Intl.DateTimeFormat("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    }).format(date);
+  };
+
   return (
     <div className={styles.modalContainer}>
       <div className={styles.actualModal} ref={modalRef}>
         <button
           onClick={handleModal}
-          style={{
-            alignSelf: "flex-end",
-            marginRight: "20px",
-            marginTop: "20px",
-          }}
+          className={styles.closeButton}
         >
-          Close
+          X
         </button>
-        <h3
-          style={{
-            alignSelf: "center",
-            marginTop: "17px",
-            borderBottom: "1px solid white",
-            marginBottom: "5px",
-          }}
-        >
-          Comments
-        </h3>
+        <h3 className={styles.modalTitle}>Comments</h3>
 
-        {isLoading === true ? (
-          <h4 style={{ alignSelf: "center" }}>Loading comments....</h4>
-        ) : null}
-        {responseMsg !== "" ? (
-          <h3 style={{ alignSelf: "center" }}>{responseMsg}</h3>
-        ) : null}
+        {isLoading && <h4 className={styles.loadingText}>Loading comments...</h4>}
+        {responseMsg && <h3 className={styles.errorText}>{responseMsg}</h3>}
 
         {comments?.map((comment) => (
           <div className={styles.comment} key={comment.id}>
-            <h4>{comment.creatorName}</h4>
-            <h5>{comment.text}</h5>
+            <div className={styles.commentHeader}>
+              <h4 className={styles.commentAuthor}>{comment.creatorName}</h4>
+              <span className={styles.commentTime}>{formatDate(comment.createdAt)}</span> {/* Updated to use createdAt */}
+            </div>
+            <p className={styles.commentText}>{comment.text}</p>
           </div>
         ))}
 
-        {isEndOfComments === false ? (
-          <button
-            style={{ alignSelf: "center" }}
-            onClick={() => setLoadMore(comments.length)}
-          >
+        {!isEndOfComments && (
+          <button className={styles.loadMoreButton} onClick={() => setLoadMore(comments.length)}>
             Load more
           </button>
-        ) : null}
+        )}
       </div>
     </div>
   );

@@ -1,0 +1,35 @@
+/* MyProfile.css */
+.profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #4a494b, #090c11);
+    color: white;
+  }
+  
+  .profile-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 350px;
+  }
+  
+  .profile-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+  
+  .profile-card h4 {
+    font-size: 1.2rem;
+    font-weight: 300;
+  }
+  
+  .highlight {
+    color: #25dfa7;
+    font-weight: bold;
+  }
+  

@@ -1,7 +1,6 @@
 "use client";
 
 import { useParams, usePathname } from "next/navigation";
-
 import React, { Fragment, useEffect, useState } from "react";
 import styles from "./page.module.css";
 import { useSession } from "next-auth/react";
@@ -12,8 +11,8 @@ import downvoteFilled from "../../../../public/images/arrow-down-filled.png";
 import Image from "next/image";
 import CommentsModal from "../../../../components/CommentsModal";
 import { createPortal } from "react-dom";
-
 export const dynamic = "force-dynamic";
+
 function Page({}) {
   const params = useParams();
   const [query, setQuery] = useState({
@@ -26,7 +25,6 @@ function Page({}) {
     upvoter: [],
     downvoter: [],
   });
-  const [id, setId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [responseMsg, setResponseMsg] = useState("");
   const [addComment, setAddComment] = useState("");
@@ -38,12 +36,10 @@ function Page({}) {
 
   useEffect(() => {
     const urlparams = new URLSearchParams(window.location.search);
-
     let qry = {};
     for (const [key, value] of urlparams.entries()) {
       qry[key] = value;
     }
-
     setQuery(qry);
   }, [params.id]);
 
@@ -54,7 +50,6 @@ function Page({}) {
       setIsLoading(true);
       const response = await fetch(`/api/products/delete`, {
         method: "DELETE",
-
         headers: {
           "Content-Type": "application/json",
           "X-ID": params.id,
@@ -83,11 +78,9 @@ function Page({}) {
 
       const response = await fetch(`/api/products/vote/up`, {
         method: "PATCH",
-
         headers: {
           "Content-Type": "application/json",
         },
-
         body: JSON.stringify({
           id: params.id,
         }),
@@ -99,15 +92,12 @@ function Page({}) {
       }
     } catch (error) {
       setResponseMsg(error.message);
-
       return;
     }
 
     const alreadyUpvoted = responseData.upvotes.filter(
       (user) => user === session?.sub,
     );
-
-    console.log("UPVOTERS : ", alreadyUpvoted);
 
     let isUpvotedBy;
 
@@ -137,11 +127,9 @@ function Page({}) {
 
       const response = await fetch(`/api/products/vote/down`, {
         method: "PATCH",
-
         headers: {
           "Content-Type": "application/json",
         },
-
         body: JSON.stringify({
           id: params.id,
         }),
@@ -153,15 +141,12 @@ function Page({}) {
       }
     } catch (error) {
       setResponseMsg(error.message);
-
       return;
     }
 
     const alreadyDownVoted = responseData.downvotes.filter(
       (user) => user === session?.sub,
     );
-
-    console.log("DOWNVOTERS : ", alreadyDownVoted);
 
     let isDownVotedBy;
 
@@ -172,7 +157,6 @@ function Page({}) {
     }
 
     const upvotess = responseData.upvotes.length;
-
     setQuery({
       title: query.title,
       description: query.description,
@@ -192,7 +176,6 @@ function Page({}) {
       setIsPostingComment(true);
       const response = await fetch(`/api/products/add-comment`, {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json",
         },
@@ -219,82 +202,84 @@ function Page({}) {
   };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: "40px",
-      }}
-    >
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "40px" }}>
       {isLoading && <h2>Deleting data...</h2>}
 
       {responseMsg !== "" ? (
         <h2>{responseMsg}</h2>
       ) : (
         <div className={styles.card}>
-          {" "}
-          <h3 style={{ fontSize: "15px" }}> {query.creatorName} </h3>
-          <h2 className={styles.hh2}> {query.title}</h2>
-          <p className={styles.hh3}> {query.description}</p>
+          <h3 style={{ fontSize: "15px" }}>{query.creatorName}</h3>
+          <h2 className={styles.hh2}>{query.title}</h2>
+          <p className={styles.hh3}>{query.description}</p>
+
           <div className={styles.voteSection}>
             <div>
-              {" "}
               <Image
                 onClick={handleUpVote}
                 src={query.upvoter === session?.sub ? upvoteFilled : upvote}
                 width={25}
                 height={25}
-                alt="upvote"
-              />{" "}
-              <h4>{query.upvotes}</h4>
+                alt="Upvote"
+              />
+              <span>{query.upvotes}</span>
             </div>
             <div>
-              {" "}
               <Image
                 onClick={handleDownVote}
-                src={
-                  query.downvoter === session?.sub ? downvoteFilled : downvote
-                }
+                src={query.downvoter === session?.sub ? downvoteFilled : downvote}
                 width={25}
                 height={25}
-                alt="downnvote"
-              />{" "}
-              <h4>{query.downvotes}</h4>
+                alt="Downvote"
+              />
+              <span>{query.downvotes}</span>
             </div>
           </div>
-          {query.creator === session?.sub ? (
-            <button onClick={handleDelete}>Delete</button>
-          ) : null}
+
+          {query.creator === session?.sub && (
+            <button
+              onClick={handleDelete}
+              className={`${styles.delete} ${isLoading ? styles.clicked : ""}`}
+            >
+              <img src="/icons/delete.gif" alt="Delete" />
+              
+            </button>
+          )}
         </div>
       )}
+
       <div className={styles.addCommentContainer}>
         <textarea
           className={styles.descriptionField}
-          placeholder="add a comment"
+          placeholder="Add a comment"
           value={addComment}
           onChange={(e) => setAddComment(e.target.value)}
         />
-        <button onClick={handleAddComment}>Add</button>
+        <button onClick={handleAddComment}>
+        <img src="/icons/add.gif" alt="Add" />
+        </button>
       </div>
-      {isPostingComment === true ? <h4>Posting comment...</h4> : null}
-      {responseMsg2 !== "" ? <h4>{responseMsg2}</h4> : null}
+
+      {isPostingComment && <h4>Posting comment...</h4>}
+      {responseMsg2 && <h4>{responseMsg2}</h4>}
 
       <h4
         onClick={() => setOpenCommentsModal((prev) => !prev)}
-        style={{ color: "gray", cursor: "pointer", marginBottom: "10px" }}
+        style={{
+          color: "gray",
+          cursor: "pointer",
+          marginBottom: "10px",
+          transform: "translateY(-3px)",  /* Lift the button slightly on hover */
+         boxShadow:"0 4px 8px rgba(0, 0, 0, 0.1)",
+        }}
       >
         See Comments
       </h4>
-      {openCommentsModal === true
-        ? createPortal(
-            <CommentsModal
-              postId={params.id}
-              setModalIsOpened={setOpenCommentsModal}
-            />,
-            document.body,
-          )
-        : null}
+      {openCommentsModal &&
+        createPortal(
+          <CommentsModal postId={params.id} setModalIsOpened={setOpenCommentsModal} />,
+          document.body
+        )}
     </div>
   );
 }

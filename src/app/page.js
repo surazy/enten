@@ -9,7 +9,7 @@ import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
 export const metadata = {
-  title: "Huzaifa Bin Shahbaz",
+  title: "Entena",
   description:
     "This is a next js app where you canfind the best developers across the pakistan",
 };

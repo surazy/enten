@@ -1,3 +1,4 @@
+/* Global Styles */
 .home {
   display: flex;
   flex-direction: column;
@@ -15,6 +16,13 @@
   width: 80%;
   border-bottom: 2px solid grey;
   margin-bottom: 10px;
+  background-color: #1e293b; /* Dark background */
+  color: #f8fafc; /* Light text color */
+  transition: transform 0.2s ease-in-out;
+}
+
+.product:hover {
+  transform: scale(1.05);
 }
 
 .description a {
@@ -32,29 +40,33 @@
   position: relative;
   margin: 0;
   padding: 1rem;
-  background-color: rgba(var(--callout-rgb), 0.5);
-  border: 1px solid rgba(var(--callout-border-rgb), 0.3);
-  border-radius: var(--border-radius);
+  background-color: rgba(34, 42, 56, 0.5); /* Light callout background */
+  border: 1px solid rgba(53, 64, 79, 0.3); /* Light border */
+  border-radius: 12px;
 }
 
+/* Code Styling */
 .code {
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: "Courier New", Courier, monospace;
 }
 
+/* Grid Layout */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(25%, auto));
-  width: var(--max-width);
+  width: 1200px;
   max-width: 100%;
 }
 
 .card {
   padding: 1rem 1.2rem;
-  border-radius: var(--border-radius);
-  background: rgba(var(--card-rgb), 0);
-  border: 1px solid rgba(var(--card-border-rgb), 0);
+  border-radius: 12px;
+  background: rgba(29, 78, 216, 0); /* Transparent card background */
+  border: 1px solid rgba(29, 78, 216, 0); /* Transparent border */
   transition: background 200ms, border 200ms;
+  color: #f8fafc;
+  position: relative;
 }
 
 .card span {
@@ -75,6 +87,16 @@
   max-width: 30ch;
 }
 
+.card:hover {
+  background: rgba(29, 78, 216, 0.1);
+  border: 1px solid rgba(29, 78, 216, 0.15);
+}
+
+.card:hover span {
+  transform: translateX(4px);
+}
+
+/* Centered Content */
 .center {
   display: flex;
   justify-content: center;
@@ -84,18 +106,20 @@
 }
 
 .center::before {
-  background: var(--secondary-glow);
+  background: #dbeafe; /* Light secondary glow */
   border-radius: 50%;
   width: 480px;
   height: 360px;
   margin-left: -400px;
+  animation: glow 5s infinite alternate;
 }
 
 .center::after {
-  background: var(--primary-glow);
+  background: #a5b4fc; /* Primary glow */
   width: 240px;
   height: 180px;
   z-index: -1;
+  animation: glow 3s infinite alternate;
 }
 
 .center::before,
@@ -107,15 +131,17 @@
   transform: translateZ(0);
 }
 
+/* Logo Styling */
 .logo {
   position: relative;
+  animation: logoAnimation 1s ease-in-out infinite alternate;
 }
 
 /* Enable hover only on non-touch devices */
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
-    background: rgba(var(--card-rgb), 0.1);
-    border: 1px solid rgba(var(--card-border-rgb), 0.15);
+    background: rgba(29, 78, 216, 0.1);
+    border: 1px solid rgba(29, 78, 216, 0.15);
   }
 
   .card:hover span {
@@ -129,7 +155,7 @@
   }
 }
 
-/*600px*/
+/* 600px */
 @media only screen and (max-width: 600px) {
   .product {
     min-width: 70%;
@@ -157,11 +183,30 @@
   }
 }
 
+/* Keyframe Animations */
 @keyframes rotate {
   from {
     transform: rotate(360deg);
   }
   to {
     transform: rotate(0deg);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 20px #1d4ed8, 0 0 50px #1d4ed8; /* Blue glow */
+  }
+  100% {
+    box-shadow: 0 0 30px #2563eb, 0 0 60px #2563eb; /* Lighter blue glow */
+  }
+}
+
+@keyframes logoAnimation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
   }
 }

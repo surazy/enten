@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { Fragment } from "react";
 import NavBar from "../../components/NavBar";
 import Provider from "../../components/SessionProvider";
-import {Oxygen} from "@next/font/google";
+import {Oxygen} from "next/font/google";
 
 
 const oxygen = Oxygen({ 

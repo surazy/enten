@@ -4,10 +4,17 @@
   align-items: flex-start;
   gap: 30px;
   margin-right: 100px;
-  width: 70%;
+  width: 50%;
   border-radius: 8px;
   margin-top: 50px;
   padding: 20px;
+  background-color: #1e293b; /* Light green background */
+  transition: all 0.3s ease-in-out; /* Smooth transition */
+}
+
+.card:hover {
+  box-shadow: 0 4px 10px rgba(0, 128, 0, 0.2); /* Green shadow on hover */
+  transform: translateY(-5px); /* Slight lift effect */
 }
 
 .inputField,
@@ -16,9 +23,15 @@
   height: 30px;
   background-color: transparent;
   border: none;
-  border-bottom: 1px solid grey;
+  border-bottom: 1px solid #4caf50; /* Green border */
   margin: 20px;
   outline: none;
+  transition: border-bottom 0.3s ease-in-out; /* Smooth border color transition */
+}
+
+.inputField:focus,
+.descriptionField:focus {
+  border-bottom: 2px solid #388e3c; /* Darker green when focused */
 }
 
 .voteSection {
@@ -27,10 +40,16 @@
   align-items: center;
   width: 80px;
   justify-content: space-evenly;
-  background-color: lightgray;
+  background-color:  #034205; /* Light green background */
   border-radius: 6px;
   padding: 4px;
   margin-top: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.voteSection:hover {
+  background-color: #034205; /* Slightly darker green on hover */
+  color: #4caf50;
 }
 
 .voteSection div {
@@ -38,11 +57,16 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  color: black;
+  color: #388e3c; /* Dark green text color */
 }
 
 .voteSection img {
   cursor: pointer;
+  transition: transform 0.3s ease; /* Smooth transition on hover */
+}
+
+.voteSection img:hover {
+  transform: scale(1.1); /* Slight zoom effect on hover */
 }
 
 .addCommentContainer {
@@ -53,12 +77,19 @@
   flex-direction: column;
 }
 
+.addCommentContainer img {
+  height: 36px;
+  width: 36px;
+}
+
 .hh2 {
   font-size: 20px;
+  color: #388e3c; /* Dark green */
 }
 
 .hh3 {
   font-size: 16px;
+  color: #e7f3e7; /* Dark green */
 }
 
 @media only screen and (min-width: 900px) and (max-width: 1200px) {
@@ -98,24 +129,56 @@
   }
 }
 
-@media only screen and (min-width: 900px) and (max-width: 1200px) {
-  .inputField,
-  .descriptionField {
-    width: 70%;
+.delete {
+  /* Bright red background */
+  color: white;  /* White text color */
+  padding: 6px 12px;  /* Comfortable padding for a larger button */
+  font-size: 16px;  /* Appropriate font size */
+  font-weight: bold;  /* Bold text for emphasis */
+  border: none;  /* Remove default border */
+  border-radius: 8px;  /* Rounded corners */
+  cursor: pointer;  /* Change cursor to pointer on hover */
+  transition: all 0.3s ease;  /* Smooth transition for hover effect */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);  /* Soft shadow for a 3D effect */
+
+}
+
+.delete > img {
+    width: 36px;
+  height: 36px;
+}
+
+.delete:hover {
+  /* Darker red on hover */
+  transform: translateY(-3px);  /* Lift the button slightly on hover */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);  /* Stronger shadow on hover */
+}
+
+.delete:active {
+  transform: scale(0.98);  /* Slightly shrink on click */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);  /* Back to original shadow on click */
+}
+
+/* Add Delete Animation on Click */
+@keyframes shakeDelete {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0);
   }
 }
 
-@media only screen and (min-width: 600px) and (max-width: 899px) {
-  .inputField,
-  .descriptionField {
-    width: 75%;
-  }
+.delete.clicked {
+  animation: shakeDelete 0.5s ease forwards;
 }
-
-@media only screen and (max-width: 599px) {
-  .inputField,
-  .descriptionField {
-    max-width: 80%;
-    width: 80%;
-  }
-}
+ 
