@@ -1,4 +1,4 @@
-Entena Chat Application
+# Entena Chat Application
 
 This is a real-time chat application built with Next.js, MongoDB, and Firebase for the chatroom. The app allows users to send and receive messages in real time.
 Technologies Used
@@ -19,8 +19,8 @@ Installation
 
     Clone the repository:
 
-git clone https://github.com/your-username/entena.git
-cd entena
+git clone https://github.com/surazy/enten.git
+cd enten
 
 Install dependencies:
 
